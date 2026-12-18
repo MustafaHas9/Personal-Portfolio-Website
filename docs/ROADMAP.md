@@ -22,12 +22,12 @@ tools. The only way to reach them is to host something useful to a stranger who 
 care who built it.
 
 A portfolio alone has a traffic ceiling of roughly "people I send the link to." That is a
-legitimate goal, but it is not the goal that was stated. The trainer and the small tools are what
+legitimate goal, but it is not the goal that was stated. The small tools are what
 lift that ceiling, and they double as the strongest available proof of skill for the first
 audience. Both audiences end up served by the same work, in sequence.
 
 **Order:** fix the recruiter-facing fundamentals first — they are cheap and currently broken —
-then spend the remaining time on the trainer and the tools.
+then spend the remaining time on the tools.
 
 ---
 
@@ -35,6 +35,8 @@ then spend the remaining time on the trainer and the tools.
 
 Recorded so they don't get relitigated, and dated so it's clear when they were made.
 
+- **2026-12-18 — The guided CLI trainer is dropped from the roadmap.** Phase 3 was removed. Older
+  entries below that mention it are kept as history.
 - **2026-09-26 — Sequenced, not either/or.** Phases 0 and 1 make the site correct and
   recruiter-ready. Everything after that is traffic work.
 - **2026-09-26 — The simulator is a guided lesson trainer, not a device emulator.** Scripted labs,
@@ -176,9 +178,7 @@ Since phase 2: both earned certifications (Network+, Google IT Support) have the
 link out to their public Credly verification page; the project skill filter is now a boxy toggle
 pill (collapsed by default, opens a dropdown) instead of a row of chips always on screen; the layout
 has a decorative starfield in the side gutters that stays clear of content; and the homepage/project
-copy was rewritten in a more natural voice. Phase 3 Stage 1 (the trainer terminal component,
-history + recall, no lesson logic) exists at `src/components/Terminal.astro` but isn't wired into
-any route yet — see the 2026-10-08 decision above.
+copy was rewritten in a more natural voice.
 
 Since 2026-10-12: a Learn section with three tools (Subnet Trainer, Packet Pilot, Conf T), the
 projects page reworked (four projects with photos, an image popup, an open-card animation, and a
@@ -287,50 +287,10 @@ nowhere else they'd be reused.
 
 ---
 
-## Phase 3 — The CLI trainer
-
-The centrepiece, and the only thing on this list that strangers will come looking for.
-Estimated: several sessions, staged.
-
-The constraint that matters: **content is harder than code here.** The terminal component is a few
-days of work. Twenty well-designed lessons with good validation and good hints is the real work,
-and it is what determines whether anyone comes back. Build the smallest shippable version first
-and expand only if it gets used.
-
-**Stage 1 — terminal component. Built, not wired in.** `src/components/Terminal.astro`: a fake
-prompt that takes typed input, keeps history, supports up-arrow/down-arrow recall, and prints a
-canned line back (no lesson logic yet — that's Stage 2). Tab is captured but not yet wired to real
-completion since there's nothing to complete against. Not attached to any route or nav entry yet —
-see the 2026-10-08 decision to finish the rest of the site first.
-
-**Stage 2 — one complete lesson, end to end.** Pick the single most-searched topic: initial switch
-configuration, or VLAN creation. Define a lesson as data — steps, accepted commands (matchers
-tolerant of valid abbreviations), expected output, hint text, success condition. Prove the format
-works on one lesson before writing twenty.
-
-**Stage 3 — lesson set and progress.** Six to ten lessons covering the Network+ CLI surface.
-Progress in `localStorage`; no accounts, no backend. Each lesson gets its own URL, so individual
-lessons are searchable and linkable — this is what makes the trainer a traffic source rather than
-a toy.
-
-**Stage 4 — polish.** Reset, "show me the answer," a per-lesson command reference, and a landing
-page that explains what this is to somebody arriving cold from a search result.
-
-Notes:
-
-- This is the one place a `client:` directive is warranted. Keep it to a single island so the rest
-  of the site stays zero-JS.
-- Be honest in the copy about what it is. Calling it an emulator when it is a guided trainer costs
-  more credibility than it gains.
-- Command matching must accept valid abbreviations. A trainer that rejects `int gi0/1` teaches the
-  wrong thing and gets abandoned in the first minute.
-
----
-
 ## Phase 4 — Small tools
 
 Cheap, individually searchable, and each one is a separate entry point into the site. Build these
-after the trainer has a stage live, not before.
+when there is time.
 
 - Subnet calculator — CIDR in; network, broadcast, usable range and mask out.
 - VLSM practice generator — random problems with checkable answers.
@@ -351,8 +311,7 @@ Nothing above is worth continuing blind.
    and is already part of the hosting.
 2. **Verify in Google Search Console** and submit the sitemap. Watch which queries actually
    surface the site.
-3. **Review 60 days after the trainer is live.** Two questions: are strangers arriving, and do
-   they finish a lesson?
+3. **Review after 60 days.** Are strangers arriving, and do they use the Learn tools?
 
 If traffic has not moved, the decision to skip writing is the first thing to reopen — converting
 the two existing lab videos into written walkthroughs remains the cheapest available experiment.
@@ -369,9 +328,3 @@ Recorded so they don't get picked up by accident.
 - No paid services of any kind.
 - No animation or visual effect that doesn't survive `prefers-reduced-motion`.
 - No third-party contact form. An email link is enough.
-
----
-
-## Open questions
-
-- Which CLI topic is lesson one?
