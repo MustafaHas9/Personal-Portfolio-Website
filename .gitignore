@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Per-machine Claude Code settings (impeccable hooks run on every edit)
+.claude/settings.local.json
