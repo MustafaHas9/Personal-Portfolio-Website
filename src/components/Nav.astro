@@ -78,13 +78,15 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     border-bottom: 1px solid var(--color-border);
 
     /* Gold hover glow for the logo and text links: a tight bright layer plus a wide soft one. */
-    --nav-hover-glow: 0 0 8px rgb(var(--accent-rgb) / 0.9), 0 0 22px rgb(var(--accent-rgb) / 0.6);
+    --nav-hover-glow: none;
   }
 
   .logo {
     grid-area: logo;
-    font-weight: 600;
-    font-size: 1.2rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-size: 1.3rem;
     color: var(--color-text);
     white-space: nowrap;
     justify-self: start;
@@ -127,7 +129,9 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
   nav a:hover,
   nav a:focus-visible {
     color: var(--color-accent);
-    text-shadow: var(--nav-hover-glow);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
   }
 
   nav a:active,
@@ -218,13 +222,13 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     --glow-rgb: var(--accent-rgb);
     display: inline-flex;
     color: var(--color-text);
-    filter: drop-shadow(0 0 4px rgb(var(--glow-rgb) / 0.35)) drop-shadow(0 0 0 rgb(var(--glow-rgb) / 0));
+    filter: none;
     transition: filter 0.3s ease, transform 0.2s ease, scale 0.15s ease;
   }
 
   .social:hover,
   .social:focus-visible {
-    filter: drop-shadow(0 0 5px rgb(var(--glow-rgb) / 1)) drop-shadow(0 0 14px rgb(var(--glow-rgb) / 1));
+    filter: none;
     transform: scale(1.12);
   }
 

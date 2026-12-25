@@ -256,7 +256,7 @@ const allFilters = [...new Set(projects.flatMap((project) => filtersOf(project.t
 
   .project {
     border: 1px solid var(--color-border);
-    border-radius: 10px;
+    border-radius: 9px;
     padding: var(--space-lg);
     interpolate-size: allow-keywords;
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
@@ -267,7 +267,7 @@ const allFilters = [...new Set(projects.flatMap((project) => filtersOf(project.t
   .project[open] {
     transform: scale(1.015);
     border-color: var(--color-accent);
-    box-shadow: 0 10px 30px rgb(var(--accent-rgb) / 0.18);
+    box-shadow: 0 12px 28px rgb(15 23 42 / 0.12);
   }
 
   /* Native <details> snaps open; animating the content slot's height is the only
@@ -363,6 +363,7 @@ const allFilters = [...new Set(projects.flatMap((project) => filtersOf(project.t
   }
 
   .description {
+    max-width: 68ch;
     color: var(--color-text);
     font-size: 1.02rem;
     line-height: 1.65;
@@ -388,7 +389,14 @@ const allFilters = [...new Set(projects.flatMap((project) => filtersOf(project.t
     padding: 0.25rem 0;
     font-weight: 600;
     font-size: 0.95rem;
-    text-shadow: var(--text-glow-gold);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color 0.2s ease;
+  }
+
+  .links a:hover {
+    text-decoration-color: currentColor;
   }
 
   .expanded {
