@@ -1,9 +1,18 @@
 /* Self-hosted, avoiding a render-blocking request to Google Fonts on first paint.
    Both are variable fonts: one file per family covers every weight in use. */
 @font-face {
-  font-family: 'Inter';
-  src: url('/fonts/inter.woff2') format('woff2');
+  font-family: 'Hanken Grotesk';
+  src: url('/fonts/hanken-grotesk.woff2') format('woff2');
   font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Display face for headings and the wordmark: a variable grotesque with real character at large sizes. */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/fonts/bricolage-grotesque.woff2') format('woff2');
+  font-weight: 200 800;
   font-style: normal;
   font-display: swap;
 }
@@ -30,18 +39,20 @@
   /* Accent as bare RGB channels, for rgb(var(--accent-rgb) / alpha) glows. */
   --accent-rgb: 217 119 6;
 
-  --glow-rest: rgb(15 23 42 / 0.14);
-  --glow-hover: rgb(217 119 6 / 0.55);
+  /* Neutral elevation replaces the coloured glows. Hover is a border and a shadow, not a halo. */
+  --glow-rest: rgb(15 23 42 / 0.06);
+  --glow-hover: rgb(15 23 42 / 0.14);
 
   /* Text glows: white headings get a faint white halo, gold text a gold one.
      White glow is off in light mode, where it would be invisible. */
-  --text-glow-white: 0 0 0 transparent;
-  --text-glow-gold: 0 0 14px rgb(217 119 6 / 0.35);
+  --text-glow-white: none;
+  --text-glow-gold: none;
 
   /* Flowing gradient stops and text colour for .gold-flow, per theme. */
   --gold-deep: #b45309;
   --gold-light: #f59e0b;
   --gold-ink: #1c1100;
+  --gold-solid: #d98e0b;
 
   /* Spacing scale (8px steps). Use these instead of one-off rem values so every
      page shares the same rhythm. */
@@ -53,7 +64,8 @@
   --space-2xl: 4rem; /* 64 */
   --space-3xl: 5rem; /* 80 */
 
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Hanken Grotesk', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
@@ -67,15 +79,16 @@
   --color-accent-hover: #fde68a;
   --accent-rgb: 252 211 77;
 
-  --glow-rest: rgb(255 255 255 / 0.12);
-  --glow-hover: rgb(252 211 77 / 0.6);
+  --glow-rest: rgb(0 0 0 / 0.5);
+  --glow-hover: rgb(0 0 0 / 0.7);
 
-  --text-glow-white: 0 0 18px rgb(255 255 255 / 0.2);
-  --text-glow-gold: 0 0 16px rgb(252 211 77 / 0.5);
+  --text-glow-white: none;
+  --text-glow-gold: none;
 
   --gold-deep: #f6c026;
   --gold-light: #fee89a;
   --gold-ink: #1c1100;
+  --gold-solid: #f6c026;
 }
 
 *,
@@ -94,7 +107,7 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans);
-  line-height: 1.5;
+  line-height: 1.6;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
@@ -121,13 +134,17 @@ h3,
 h4,
 p {
   margin: 0;
+  text-wrap: pretty;
 }
 
 h1,
 h2,
 h3,
 h4 {
-  line-height: 1.2;
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  line-height: 1.15;
   text-shadow: var(--text-glow-white);
 }
 
@@ -183,9 +200,8 @@ h4 {
     var(--gold-base) 75%,
     var(--gold-deep) 100%
   );
-  background-size: 200% 100%;
-  animation: gold-flow 4.5s linear infinite;
-  box-shadow: 0 0 22px rgb(var(--accent-rgb) / 0.5);
+  /* Solid amber. The flowing gradient and its glow were the loudest thing on the page. */
+  background: var(--gold-solid);
 }
 
 @keyframes gold-flow {
@@ -232,11 +248,12 @@ h4 {
    button and chips). Controls using it must not set their own `transition`, which would
    override this one and drop the glow animation. */
 .glow-btn {
-  box-shadow: 0 0 14px var(--glow-rest);
+  box-shadow: 0 1px 2px var(--glow-rest);
   transition: box-shadow 0.3s ease, border-color 0.3s ease, color 0.3s ease, background 0.3s ease, scale 0.15s ease;
 }
 
 .glow-btn:hover,
 .glow-btn:focus-visible {
-  box-shadow: 0 0 22px 2px var(--glow-hover);
+  border-color: var(--color-accent);
+  box-shadow: 0 6px 16px var(--glow-hover);
 }

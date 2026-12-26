@@ -48,6 +48,12 @@ const personSchema = {
       IT Student | Server Repair Technician
     </p>
 
+    <ul class="facts" aria-label="At a glance">
+      <li><span class="k">Studying</span> B.S. CIST, UT Dallas, May 2028</li>
+      <li><span class="k">Certified</span> CompTIA Network+</li>
+      <li><span class="k">Next</span> Cisco CCNA, Jan 2027</li>
+    </ul>
+
     <div class="story">
       <p>
         I'm studying Computer Information Systems and Technology at UT Dallas and currently work as a server
@@ -91,8 +97,9 @@ const personSchema = {
     margin: 0 auto var(--space-lg);
     border-radius: 50%;
     overflow: hidden;
-    background: radial-gradient(circle at 50% 30%, rgb(var(--accent-rgb) / 0.28), transparent 70%), var(--color-bg-secondary);
-    box-shadow: 0 0 0 2px rgb(var(--accent-rgb) / 0.7), 0 0 28px rgb(var(--accent-rgb) / 0.35);
+    background: var(--color-bg-secondary);
+    /* A solid ring with a gap, like a mounted print. No glow. */
+    box-shadow: 0 0 0 4px var(--color-bg), 0 0 0 6px var(--color-accent-solid);
   }
 
   .headshot :global(img) {
@@ -103,19 +110,46 @@ const personSchema = {
   }
 
   h1 {
-    font-size: 3rem;
-    margin-bottom: var(--space-sm);
+    font-size: clamp(2.5rem, 8vw, 3.75rem);
+    font-weight: 700;
+    margin-bottom: var(--space-xs);
   }
 
   .subhead {
     font-size: 1.25rem;
     color: var(--color-text-secondary);
     max-width: 38rem;
+    margin: 0 auto var(--space-md);
+  }
+
+  /* Three real facts a recruiter scans first, before the paragraphs. Boxy chips, 6px, like the tags. */
+  .facts {
+    list-style: none;
     margin: 0 auto var(--space-xl);
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-xs);
+  }
+
+  .facts li {
+    font-size: 0.9rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 6px;
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+  }
+
+  .facts .k {
+    font-weight: 700;
+    color: var(--color-text);
+    margin-right: 0.35em;
   }
 
   .story {
-    max-width: 34rem;
+    max-width: 36rem;
     margin: 0 auto;
     text-align: left;
     display: flex;
@@ -124,7 +158,7 @@ const personSchema = {
   }
 
   .story p {
-    font-size: 1.05rem;
+    font-size: 1.075rem;
     color: var(--color-text);
   }
 
