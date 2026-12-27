@@ -222,13 +222,13 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     --glow-rgb: var(--accent-rgb);
     display: inline-flex;
     color: var(--color-text);
-    filter: none;
+    filter: drop-shadow(0 0 4px rgb(var(--glow-rgb) / 0.35)) drop-shadow(0 0 0 rgb(var(--glow-rgb) / 0));
     transition: filter 0.3s ease, transform 0.2s ease, scale 0.15s ease;
   }
 
   .social:hover,
   .social:focus-visible {
-    filter: none;
+    filter: drop-shadow(0 0 5px rgb(var(--glow-rgb) / 1)) drop-shadow(0 0 14px rgb(var(--glow-rgb) / 1));
     transform: scale(1.12);
   }
 
