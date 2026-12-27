@@ -11,8 +11,8 @@ import Layout from '../../layouts/Layout.astro';
     <!-- The trainer draws its own big title, so this one is only for screen readers and search. -->
     <h1 class="visually-hidden">Subnet Trainer</h1>
 
-    <!-- Same origin, so the trainer can keep its scores and theme choice in localStorage. It
-         keeps its own look on purpose. It reports its height (see the script below), so the
+    <!-- Same origin, so the trainer can keep its scores in localStorage and follow the site's
+         light/dark switch. It reports its height (see the script below), so the
          frame is always exactly as tall as the tool and never scrolls on its own. The height
          here is only what shows before that first report. -->
     <iframe id="tool-frame" src="/learn/subnet-trainer/app.html" title="Subnet Trainer" loading="eager"></iframe>
