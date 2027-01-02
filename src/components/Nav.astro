@@ -28,7 +28,6 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     </ul>
   </nav>
   <div class="nav-actions">
-    <a class="resume glow-btn" href="/Mustafa-Hasnain-Resume.pdf" download title="Download resume (PDF)">Resume</a>
     {socials.map(({ icon, label, href, brand, external }) => {
       const link = (
         <a
